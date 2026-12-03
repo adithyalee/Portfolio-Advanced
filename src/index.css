@@ -211,3 +211,26 @@ footer span { margin-right: auto; }
   .track span + span { display: none; }
   .marquee { font-size: min(12vw, 11rem); }
 }
+
+/* Marquee: name plus roles */
+.marquee b, .marquee i { font: inherit; white-space: pre; }
+@media (prefers-reduced-motion: no-preference) { .track { animation-duration: 45s; } }
+.still .marquee i { display: none; }
+@media (prefers-reduced-motion: reduce) { .marquee i { display: none; } }
+
+/* Rotating globe */
+.globe { width: 1.9rem; height: 1.9rem; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.globe ellipse { transform-origin: 12px 12px; transform: scaleX(0.5); }
+@media (prefers-reduced-motion: no-preference) {
+  .globe ellipse { animation: meridian 2.4s linear infinite; }
+  .globe ellipse:nth-of-type(2) { animation-delay: -0.8s; }
+  .globe ellipse:nth-of-type(3) { animation-delay: -1.6s; }
+}
+@keyframes meridian { 0% { transform: scaleX(1); } 50% { transform: scaleX(0); } 100% { transform: scaleX(-1); } }
+@media (max-width: 48rem) { .place i { display: grid; width: 2.25rem; height: 2.25rem; } .globe { width: 1.4rem; height: 1.4rem; } .place { gap: 0.75rem; } }
+
+/* Opening loader */
+.loader { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #121211; color: #fff; font: 600 clamp(2rem, 5vw, 3.5rem) var(--display); border-radius: 0 0 50% 50% / 0 0 0 0; animation: lift 550ms 950ms cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+@keyframes lift { 50% { border-radius: 0 0 50% 50% / 0 0 12vh 12vh; } to { transform: translateY(-110%); visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .loader { display: none; } }
+.still .loader { display: none; }

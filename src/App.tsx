@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { FeaturedList, FollowText, Magnetic, MoreProjects, type Project } from "./fx";
+import { FeaturedList, FollowText, Loader, Magnetic, MoreProjects, type Project } from "./fx";
 
 // Facts come from the resume in public/files and from each repository's README.
 const EMAIL = "thaninkiadithya@gmail.com";
@@ -137,6 +137,7 @@ export default function App() {
 
   return (
     <>
+      <Loader />
       <a className="skip" href="#main">Skip to content</a>
 
       <svg width="0" height="0" aria-hidden="true" className="defs">
@@ -163,11 +164,22 @@ export default function App() {
           <div className="halo" aria-hidden="true" />
           <img className="me" src="/images/adithya.webp" alt="Adithya Thaninki, smiling" width="1100" height="1500" />
 
-          <p className="place"><span>Based in<br />Mississauga, Canada</span><i aria-hidden="true">◉</i></p>
+          <p className="place">
+            <span>Based in<br />Canada</span>
+            <i aria-hidden="true">
+              <svg className="globe" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20M4 7h16M4 17h16" />
+                <ellipse cx="12" cy="12" rx="10" ry="10" />
+                <ellipse cx="12" cy="12" rx="10" ry="10" />
+                <ellipse cx="12" cy="12" rx="10" ry="10" />
+              </svg>
+            </i>
+          </p>
 
           <div className="who">
             <span className="arrow" aria-hidden="true">↘</span>
-            <p className="who-role">Software Engineer</p>
+            <p className="who-role">Software Engineer<br />AI &amp; Cloud</p>
             <p>Java microservices, Python data pipelines and AI products.</p>
             <div className="who-links">
               <a className="pill pill-lime" href={RESUME} {...ext}>View resume</a>
@@ -178,8 +190,8 @@ export default function App() {
 
           <h1 className="marquee" aria-label="Adithya Thaninki">
             <span className="track" aria-hidden="true">
-              <span>Adithya Thaninki —&nbsp;</span>
-              <span>Adithya Thaninki —&nbsp;</span>
+              <span><b>Adithya Thaninki</b><i> — Software Engineer — AI — Cloud —&nbsp;</i></span>
+              <span><b>Adithya Thaninki</b><i> — Software Engineer — AI — Cloud —&nbsp;</i></span>
             </span>
           </h1>
           <label className="pause">

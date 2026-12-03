@@ -134,3 +134,20 @@ export function MoreProjects({ items }: { items: string[][] }) {
     </>
   );
 }
+
+const GREETINGS = ["Hello", "Bonjour", "Namaste", "Hola", "Ciao", "Olá", "Hallo", "Hello"];
+
+// Quick opening curtain. CSS removes it on its own, so it can never get stuck.
+export function Loader() {
+  const [i, setI] = useState(0);
+  const [skip] = useState(() => window.location.hash !== "" || window.location.search.includes("sent"));
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => Math.min(n + 1, GREETINGS.length - 1)), 110);
+    return () => clearInterval(id);
+  }, []);
+  return skip ? null : (
+    <div className="loader" aria-hidden="true">
+      <span>• {GREETINGS[i]}</span>
+    </div>
+  );
+}
