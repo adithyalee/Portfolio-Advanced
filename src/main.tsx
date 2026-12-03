@@ -8,3 +8,8 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>
 );
+
+const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+if (device.connection?.saveData || (device.deviceMemory ?? 8) <= 4 || device.hardwareConcurrency <= 4) {
+  document.documentElement.classList.add("still");
+}
